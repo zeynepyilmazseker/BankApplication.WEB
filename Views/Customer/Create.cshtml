@@ -1,0 +1,100 @@
+﻿@model Customer
+@{
+    ViewBag.Title = "Yeni Müşteri";
+}
+
+<style>
+    .form-card {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+        .form-card h2 {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #1e88e5;
+        }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+    .btn-primary {
+        background: #1e88e5;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+        .btn-primary:hover {
+            background: #1565c0;
+        }
+
+    .back-link {
+        text-align: center;
+        margin-top: 15px;
+        display: block;
+    }
+</style>
+
+<div class="form-card">
+    <h2>Yeni Müşteri</h2>
+
+    @using (Html.BeginForm())
+    {
+        <div class="form-group">
+            @Html.LabelFor(m => m.FirstName)
+            @Html.TextBoxFor(m => m.FirstName)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.LastName)
+            @Html.TextBoxFor(m => m.LastName)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.IdentityNumber)
+            @Html.TextBoxFor(m => m.IdentityNumber)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Phone)
+            @Html.TextBoxFor(m => m.Phone)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Email)
+            @Html.TextBoxFor(m => m.Email)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.BranchID)
+            @Html.TextBoxFor(m => m.BranchID)
+        </div>
+
+        <button type="submit" class="btn-primary">Kaydet</button>
+    }
+
+    <a class="back-link" href="@Url.Action("List", "Customer")">← Listeye Dön</a>
+</div>

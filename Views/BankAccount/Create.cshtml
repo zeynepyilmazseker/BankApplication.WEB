@@ -1,0 +1,117 @@
+﻿@model BankAccount
+@{
+    ViewBag.Title = "Hesap Aç";
+}
+
+<div class="card">
+    <h2>Hesap Aç</h2>
+
+    @using (Html.BeginForm())
+    {
+        <div class="form-group">
+            @Html.LabelFor(m => m.CustomerID)
+            @Html.TextBoxFor(m => m.CustomerID)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.AccountNumber)
+            @Html.TextBoxFor(m => m.AccountNumber)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.IBAN)
+            @Html.TextBoxFor(m => m.IBAN)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.AccountType)
+            @Html.TextBoxFor(m => m.AccountType)
+        </div>
+
+        <button type="submit" class="btn-primary">Kaydet</button>
+    }
+
+    <a class="back-link" href="@Url.Action("List")">← Listeye Dön</a>
+</div>
+<style>
+    .card {
+        max-width: 420px;
+        margin: 40px auto;
+        padding: 25px 30px;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #2c3e50;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #d0d7de;
+            background: #f7f9fc;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: #3498db;
+                background: #ffffff;
+                box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+            }
+
+    .btn-primary {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.25);
+        }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 18px;
+        text-decoration: none;
+        color: #3498db;
+        font-weight: 600;
+        transition: color 0.2s ease;
+    }
+
+        .back-link:hover {
+            color: #216f9c;
+            text-decoration: underline;
+        }
+</style>

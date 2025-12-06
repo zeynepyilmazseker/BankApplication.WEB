@@ -1,0 +1,191 @@
+﻿@model BankAccount
+@{
+    ViewBag.Title = "Hesap Detay";
+}
+
+<style>
+    .details-container {
+        margin-top: 20px;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 15px;
+        background: #f7f9fc;
+        border: 1px solid #e0e6ef;
+        border-radius: 8px;
+        margin-bottom: 12px;
+    }
+
+    .detail-label {
+        font-weight: bold;
+        color: #1e88e5;
+        font-size: 15px;
+    }
+
+    .detail-value {
+        color: #333;
+        font-size: 15px;
+        text-align: right;
+    }
+
+    .section-title {
+        margin-top: 30px;
+        margin-bottom: 10px;
+        color: #37474f;
+        font-size: 18px;
+        font-weight: bold;
+        border-left: 4px solid #1e88e5;
+        padding-left: 8px;
+    }
+
+    .inline-input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+    }
+
+    .transaction-box {
+        background: #ffffff;
+        padding: 18px 20px;
+        border-radius: 12px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+        border: 1px solid #e8edf3;
+    }
+
+        .transaction-box label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #455a64;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+    .transaction-input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #cfd8dc;
+        background: #f8fafc;
+        margin-bottom: 12px;
+        transition: all 0.2s ease;
+        font-size: 14px;
+    }
+
+        .transaction-input:focus {
+            background: #ffffff;
+            border-color: #42a5f5;
+            box-shadow: 0 0 0 3px rgba(66,165,245,0.25);
+            outline: none;
+        }
+
+    .btn-primary {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        background: #1e88e5;
+        color: white;
+        border: none;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+        .btn-primary:hover {
+            background: #166fbe;
+            box-shadow: 0 4px 12px rgba(30,136,229,0.35);
+            transform: translateY(-2px);
+        }
+
+    .btn-danger {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        background: #e53935;
+        color: white;
+        border: none;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+        .btn-danger:hover {
+            background: #c62828;
+            box-shadow: 0 4px 12px rgba(229,57,53,0.35);
+            transform: translateY(-2px);
+        }
+
+    .section-title {
+        margin-top: 35px;
+    }
+</style>
+
+<div class="card">
+    <h2>Hesap Detay</h2>
+
+    <div class="details-container">
+
+        <div class="detail-item">
+            <div class="detail-label">Hesap No</div>
+            <div class="detail-value">@Model.AccountNumber</div>
+        </div>
+
+        <div class="detail-item">
+            <div class="detail-label">IBAN</div>
+            <div class="detail-value">@Model.IBAN</div>
+        </div>
+
+        <div class="detail-item">
+            <div class="detail-label">Bakiye</div>
+            <div class="detail-value">@Model.Balance ₺</div>
+        </div>
+
+        <div class="detail-item">
+            <div class="detail-label">Tür</div>
+            <div class="detail-value">@Model.AccountType</div>
+        </div>
+
+        <div class="detail-item">
+            <div class="detail-label">Oluşturma</div>
+            <div class="detail-value">@Model.CreatedDate</div>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Para İşlemleri</h3>
+
+    <div class="transaction-box">
+        @using (Html.BeginForm("Deposit", "BankAccount"))
+        {
+            @Html.HiddenFor(m => m.AccountID)
+            <label>Yatırılacak Tutar</label>
+            <input name="amount" class="transaction-input" placeholder="Örn: 500" />
+            <button type="submit" class="btn-primary">Para Yatır</button>
+        }
+    </div>
+
+    <div class="transaction-box">
+        @using (Html.BeginForm("Withdraw", "BankAccount"))
+        {
+            @Html.HiddenFor(m => m.AccountID)
+            <label>Çekilecek Tutar</label>
+            <input name="amount" class="transaction-input" placeholder="Örn: 200" />
+            <button type="submit" class="btn-primary">Para Çek</button>
+        }
+    </div>
+
+    <div class="transaction-box">
+        @using (Html.BeginForm("Close", "BankAccount"))
+        {
+            @Html.HiddenFor(m => m.AccountID)
+            <button type="submit" class="btn-danger">Hesabı Kapat</button>
+        }
+    </div>
+    <a class="back-link" href="@Url.Action("List")">← Listeye Dön</a>
+</div>
